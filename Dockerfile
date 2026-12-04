@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM gradle:8.14.3-jdk21 AS build
+FROM docker.io/library/gradle:8.14.3-jdk21 AS build
 WORKDIR /workspace
 COPY --chown=gradle:gradle server/ server/
 COPY --chown=gradle:gradle desktop/src/main/kotlin/ desktop/src/main/kotlin/
@@ -8,7 +8,7 @@ COPY --chown=gradle:gradle desktop/src/test/kotlin/ desktop/src/test/kotlin/
 USER root
 RUN gradle -p server --no-daemon -Dorg.gradle.jvmargs=-Xmx2g test installDist
 
-FROM eclipse-temurin:21-jre-jammy
+FROM docker.io/library/eclipse-temurin:21-jre-jammy
 RUN apt-get update && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --gid 1000 yunx && useradd --uid 1000 --gid yunx --create-home yunx \
