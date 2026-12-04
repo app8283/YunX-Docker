@@ -15,7 +15,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl \
     && mkdir /data /downloads && chown yunx:yunx /data /downloads
 COPY --from=build --chown=yunx:yunx /workspace/server/build/install/yunx-server /opt/yunx
 ENV YUNX_DESKTOP_DATA_DIR=/data YUNX_DOWNLOAD_DIR=/downloads YUNX_PORT=8080
-USER yunx
+USER root
 WORKDIR /opt/yunx
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
