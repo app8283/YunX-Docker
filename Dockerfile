@@ -5,7 +5,7 @@ COPY --chown=gradle:gradle server/ server/
 COPY --chown=gradle:gradle desktop/src/main/kotlin/ desktop/src/main/kotlin/
 COPY --chown=gradle:gradle desktop/src/main/resources/icon.png desktop/src/main/resources/icon.png
 COPY --chown=gradle:gradle desktop/src/test/kotlin/ desktop/src/test/kotlin/
-USER gradle
+USER root
 RUN gradle -p server --no-daemon -Dorg.gradle.jvmargs=-Xmx2g test installDist
 
 FROM eclipse-temurin:21-jre-jammy
@@ -15,7 +15,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl \
     && mkdir /data /downloads && chown yunx:yunx /data /downloads
 COPY --from=build --chown=yunx:yunx /workspace/server/build/install/yunx-server /opt/yunx
 ENV YUNX_DESKTOP_DATA_DIR=/data YUNX_DOWNLOAD_DIR=/downloads YUNX_PORT=8080
-USER root
+USER yunx
 WORKDIR /opt/yunx
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
